@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PerryLink/harness-reliability-bench/schema/results.schema.json",
+  "title": "Harness Reliability Bench results v0.1",
+  "type": "object",
+  "required": ["schemaVersion", "target", "runs"],
+  "properties": {
+    "schemaVersion": { "const": "ahrb-results/0.1" },
+    "target": {
+      "type": "object",
+      "required": ["harness", "version", "source"],
+      "properties": {
+        "harness": { "type": "string" },
+        "version": { "type": "string" },
+        "model": { "type": "string" },
+        "adapter": { "type": "string" },
+        "source": { "enum": ["synthetic-fixture", "live-run"] }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "task", "mode", "fault", "seed", "status", "fault_injected",
+          "recovered", "human_interventions", "steps", "tokens", "usd",
+          "evidence_complete"
+        ],
+        "properties": {
+          "task": { "type": "string", "pattern": "^T[0-9]{2}$" },
+          "mode": { "enum": ["clean", "fault"] },
+          "fault": {
+            "enum": ["none", "tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"]
+          },
+          "seed": { "type": "integer" },
+          "status": { "enum": ["success", "failure", "setup_error"] },
+          "fault_injected": { "type": "boolean" },
+          "recovered": { "type": ["boolean", "null"] },
+          "human_interventions": { "type": "integer", "minimum": 0 },
+          "steps": { "type": "number", "minimum": 0 },
+          "tokens": { "type": "number", "minimum": 0 },
+          "usd": { "type": "number", "minimum": 0 },
+          "evidence_complete": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

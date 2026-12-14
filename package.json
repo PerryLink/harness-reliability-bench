@@ -1,0 +1,59 @@
+{
+  "name": "harness-reliability-bench",
+  "version": "0.1.0",
+  "description": "Fault-injected reliability task contracts and scorer for DeepSeek Harness workflows. Measurement, not a leaderboard.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "PerryLink",
+  "homepage": "https://github.com/PerryLink/harness-reliability-bench",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/harness-reliability-bench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PerryLink/harness-reliability-bench/issues"
+  },
+  "bin": {
+    "harness-reliability-bench": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./scorer": "./src/scorer.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "tasks",
+    "schema",
+    "docs",
+    "examples",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "LICENSE-DATA",
+    "NOTICE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "CITATION.cff"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/*.mjs && node --check bin/*.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "agent-harness",
+    "reliability",
+    "fault-injection",
+    "recovery",
+    "benchmark",
+    "evaluation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

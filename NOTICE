@@ -1,0 +1,11 @@
+Harness Reliability Bench
+
+Independent and unofficial. Not affiliated with, sponsored by, or endorsed by
+DeepSeek. DeepSeek and DeepSeek Harness are trademarks of their respective
+owners. This project is unrelated to Harness, Inc.
+
+v0.1 contains task contracts, a scorer and synthetic mock examples only.
+It does not contain runnable fixtures or live harness results.
+
+Code: Apache-2.0 (LICENSE).
+Task contracts, schemas, documentation and examples: CC-BY-4.0 (LICENSE-DATA).

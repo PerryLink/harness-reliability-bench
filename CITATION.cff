@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Harness Reliability Bench, please cite this repository."
+title: "Harness Reliability Bench"
+abstract: "Fault-injected reliability task contracts and a deterministic scorer for agent harness workflows (DeepSeek Harness first). v0.1 has no runnable fixtures and no live results."
+type: software
+authors:
+  - family-names: PerryLink
+    name: PerryLink
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/PerryLink/harness-reliability-bench"
+keywords:
+  - deepseek-harness
+  - agent-harness
+  - reliability
+  - fault-injection
+  - recovery
+  - benchmark

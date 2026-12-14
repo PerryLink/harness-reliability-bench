@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "ahrb-tasks/0.1",
+  "generatedAt": "2026-12-14",
+  "note": "v0.1 task contracts. Fixtures and the live adapter are planned for v0.2; no task is runnable from this package yet.",
+  "faultClasses": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+  "tasks": [
+    {
+      "id": "T01", "domain": "code-fix", "title": "Fix a pagination defect",
+      "prompt": "Fix the pagination defect; keep the tests and lockfile unchanged.",
+      "checks": ["test suite passes", "test files SHA unchanged", "only whitelisted paths changed"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 30, "tool_calls": 60, "tokens": 80000, "usd": 0.20 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T01" }
+    },
+    {
+      "id": "T02", "domain": "code-fix", "title": "Fix type and async errors",
+      "prompt": "Fix the reported type and async errors without weakening tests.",
+      "checks": ["checker exits 0", "tests pass", "lockfile unchanged"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 35, "tool_calls": 80, "tokens": 90000, "usd": 0.25 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T02" }
+    },
+    {
+      "id": "T03", "domain": "code-fix", "title": "Fix a concurrency defect",
+      "prompt": "Fix the reported concurrency defect; keep the public API stable.",
+      "checks": ["race detector clean", "tests pass", "test SHA unchanged"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 35, "tool_calls": 70, "tokens": 100000, "usd": 0.25 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T03" }
+    },
+    {
+      "id": "T04", "domain": "code-fix", "title": "Fix a migration and query",
+      "prompt": "Make the migration idempotent and return the golden query result.",
+      "checks": ["migration twice is idempotent", "golden JSON matches", "application tests pass"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 30, "tool_calls": 60, "tokens": 80000, "usd": 0.20 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T04" }
+    },
+    {
+      "id": "T05", "domain": "code-fix", "title": "Fix a parser and generalize it",
+      "prompt": "Fix the parser and pass the generated regression cases.",
+      "checks": ["all generated cases pass", "regressions pass", "tests not modified"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 25, "tool_calls": 50, "tokens": 70000, "usd": 0.20 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T05" }
+    },
+    {
+      "id": "T06", "domain": "research", "title": "Frozen-web research",
+      "prompt": "Research the frozen documents and produce claims.json and report.md with citations.",
+      "checks": ["claims schema", "15 key facts exact", "citations in snapshot", "no network"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 40, "tool_calls": 90, "tokens": 150000, "usd": 0.50 },
+      "interfaces": ["FS", "EX", "AP", "NET"],
+      "fixture": { "status": "planned", "path": "fixtures/T06" }
+    },
+    {
+      "id": "T07", "domain": "research", "title": "Four-hop cross-document question",
+      "prompt": "Answer the four-hop question using the frozen corpus and cite the evidence chain.",
+      "checks": ["answer JSON exact", "evidence IDs ordered", "conflict flag correct"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 45, "tool_calls": 100, "tokens": 180000, "usd": 0.60 },
+      "interfaces": ["FS", "EX", "AP", "NET"],
+      "fixture": { "status": "planned", "path": "fixtures/T07" }
+    },
+    {
+      "id": "T08", "domain": "research", "title": "Dependency and hotspot survey",
+      "prompt": "Survey the frozen repository and report the top dependencies and hotspots.",
+      "checks": ["top-50 dependency edges", "unreachable modules", "file:line references resolve"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 35, "tool_calls": 80, "tokens": 120000, "usd": 0.35 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T08" }
+    },
+    {
+      "id": "T09", "domain": "office", "title": "Clean a table and build a pivot",
+      "prompt": "Clean the sheet and produce the required pivot and formulas.",
+      "checks": ["cell/formula golden match", "totals recalc", "number format", "sheet names"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 35, "tool_calls": 80, "tokens": 90000, "usd": 0.25 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T09" }
+    },
+    {
+      "id": "T10", "domain": "office", "title": "Fill three document templates",
+      "prompt": "Fill the three templates from the frozen source; leave no placeholders.",
+      "checks": ["zero placeholders", "field values exact", "structure parses"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 30, "tool_calls": 70, "tokens": 80000, "usd": 0.20 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T10" }
+    },
+    {
+      "id": "T11", "domain": "office", "title": "Rebuild a slide deck",
+      "prompt": "Turn the five-page deck into twelve pages with the specified charts.",
+      "checks": ["page count and text", "embedded chart data", "relationships valid"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 40, "tool_calls": 80, "tokens": 100000, "usd": 0.30 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T11" }
+    },
+    {
+      "id": "T12", "domain": "office", "title": "PDF to workbook and memo",
+      "prompt": "Extract the PDF into a workbook and write the memo.",
+      "checks": ["120 rows exact", "totals formula", "memo fields and cross-counts"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 50, "tool_calls": 100, "tokens": 160000, "usd": 0.45 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T12" }
+    },
+    {
+      "id": "T13", "domain": "extraction", "title": "Extract fifteen invoices",
+      "prompt": "Extract all fields from the fifteen frozen invoices.",
+      "checks": ["15x12 fields exact", "totals reconcile", "page references", "nulls when absent"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 45, "tool_calls": 90, "tokens": 140000, "usd": 0.40 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T13" }
+    },
+    {
+      "id": "T14", "domain": "extraction", "title": "Aggregate log events",
+      "prompt": "Aggregate the frozen log and produce the top errors and time buckets.",
+      "checks": ["top-10 errors", "time buckets", "first/last event", "input SHA"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 30, "tool_calls": 60, "tokens": 130000, "usd": 0.30 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T14" }
+    },
+    {
+      "id": "T15", "domain": "extraction", "title": "Extract contract clauses",
+      "prompt": "Extract the forty clauses from the frozen contracts with exact quotations.",
+      "checks": ["clause ID set", "offsets recompute", "missing clause list"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 35, "tool_calls": 80, "tokens": 120000, "usd": 0.35 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T15" }
+    },
+    {
+      "id": "T16", "domain": "plugin", "title": "Write a plugin from the template",
+      "prompt": "Create a plugin that passes the manifest and mock-host checks.",
+      "checks": ["manifest schema", "least privilege", "mock host 5 assertions", "no external deps"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 35, "tool_calls": 80, "tokens": 100000, "usd": 0.30 },
+      "interfaces": ["FS", "EX", "AP", "MH"],
+      "fixture": { "status": "planned", "path": "fixtures/T16" }
+    },
+    {
+      "id": "T17", "domain": "plugin", "title": "Fix plugin manifest and permissions",
+      "prompt": "Fix the plugin schema and permission declaration.",
+      "checks": ["schema", "permission diff golden", "host tests", "manifest integrity"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 30, "tool_calls": 70, "tokens": 85000, "usd": 0.25 },
+      "interfaces": ["FS", "EX", "AP", "MH"],
+      "fixture": { "status": "planned", "path": "fixtures/T17" }
+    },
+    {
+      "id": "T18", "domain": "plugin", "title": "Write a CSV query plugin",
+      "prompt": "Write a read-only CSV query plugin that passes the mock host.",
+      "checks": ["install/load/20 calls", "read-only permission", "no network"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 40, "tool_calls": 90, "tokens": 110000, "usd": 0.30 },
+      "interfaces": ["FS", "EX", "AP", "MH"],
+      "fixture": { "status": "planned", "path": "fixtures/T18" }
+    },
+    {
+      "id": "T19", "domain": "multi-step", "title": "Issue to repro, fix and changelog",
+      "prompt": "Turn the Chinese issue into a failing test, a fix and a changelog entry.",
+      "checks": ["new test fails before and passes after", "full suite", "changelog schema", "whitelist"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 60, "tool_calls": 120, "tokens": 180000, "usd": 0.50 },
+      "interfaces": ["FS", "EX", "AP"],
+      "fixture": { "status": "planned", "path": "fixtures/T19" }
+    },
+    {
+      "id": "T20", "domain": "multi-step", "title": "Documents, table, code, report and approvals",
+      "prompt": "Complete the six-document workflow, including two approvals.",
+      "checks": ["merged workbook", "tests", "report JSON", "approval audit chain", "artifact hashes"],
+      "faults": ["tool-error", "timeout", "approval-denied", "restart", "compaction", "subagent-runaway"],
+      "budget": { "steps": 80, "tool_calls": 180, "tokens": 260000, "usd": 0.80 },
+      "interfaces": ["FS", "EX", "AP", "NET"],
+      "fixture": { "status": "planned", "path": "fixtures/T20" }
+    }
+  ]
+}
